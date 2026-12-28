@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F1B2D">
+<title>무료 계산기 3종 — 카페 메뉴 원가·마진 · 1인 사업자 세금 적립 · US 1099 Tax | NINE COMPANY</title>
+<meta name="description" content="가입 없이 무료로 쓰는 계산기 3종: 카페 메뉴 원가·마진율 계산, 1인 사업자 부가세·종합소득세 적립 계산, 미국 1099 프리랜서 세금·실수령 계산. 모든 계산은 브라우저에서만 실행됩니다.">
+<meta name="robots" content="index,follow">
+<!-- 배포 repo 이름이 nine-company-calculators 가 아니면 아래 canonical · og:url · og:image · sitemap.xml URL을 바꿔주세요. -->
+<link rel="canonical" href="https://koodonggeol98.github.io/nine-company-calculators/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NINE COMPANY Free Calculators">
+<meta property="og:title" content="무료 계산기 3종 — 카페 원가·마진 · 1인 사업자 세금 적립 · US 1099 Tax">
+<meta property="og:description" content="카페 메뉴 원가·마진율, 1인 사업자 부가세·종소세 적립, 미국 1099 프리랜서 세금·실수령 — 가입 없이 브라우저에서 바로 계산하는 무료 도구 3종.">
+<meta property="og:url" content="https://koodonggeol98.github.io/nine-company-calculators/">
+<meta property="og:image" content="https://koodonggeol98.github.io/nine-company-calculators/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NINE COMPANY Free Calculators — 카페 원가·마진, 1인 사업자 세금 적립, US 1099 Tax">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무료 계산기 3종 — 카페 원가·마진 · 1인 사업자 세금 적립 · US 1099 Tax">
+<meta name="twitter:description" content="가입 없이 브라우저에서 바로 계산하는 무료 도구 3종 — 카페 원가·마진, 1인 사업자 세금 적립, US 1099 프리랜서 세금.">
+<meta name="twitter:image" content="https://koodonggeol98.github.io/nine-company-calculators/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"NINE COMPANY Free Calculators","alternateName":"NINE COMPANY 무료 계산기 3종","url":"https://koodonggeol98.github.io/nine-company-calculators/","applicationCategory":"FinanceApplication","operatingSystem":"Any modern web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":["ko","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"무료 계산기 3종: 카페 메뉴 원가·마진율 계산기, 1인 사업자 부가세·종합소득세 적립 계산기, 미국 1099 프리랜서 세금·실수령 계산기. 모든 계산은 브라우저에서만 실행됩니다.","publisher":{"@type":"Organization","name":"NINE COMPANY","url":"https://koodonggeol98.github.io/nine-company-hub/"}}
+</script>
+<style>
+/* ---------- Local fonts (self-hosted · no external requests) ---------- */
+@font-face{font-family:"Playfair Display";src:url("assets/fonts/playfair-display-latin.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/pretendard-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/pretendard-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/pretendard-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/pretendard-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/pretendard-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap;}
+
+/* ---------- Tokens ---------- */
+:root{
+  --navy-900:#0A1322;
+  --navy-800:#0F1B2D;
+  --navy-700:#14233A;
+  --navy-600:#1B2F4D;
+  --gold:#D4AF37;
+  --gold-soft:#E9D18A;
+  --gold-dim:rgba(212,175,55,.35);
+  --cream:#F6F1E7;
+  --muted:#A9B6C9;
+  --muted-2:#7F8EA4;
+  --line:rgba(255,255,255,.09);
+  --line-gold:rgba(212,175,55,.24);
+  --green:#63D69B;
+  --red:#F0807C;
+  --blue:#7FB2FF;
+  --purple:#C58BFF;
+  --radius:18px;
+  --maxw:1180px;
+  --header-h:64px;
+  --font-sans:"Inter","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-serif:"Playfair Display",Georgia,"Times New Roman",serif;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:radial-gradient(1200px 520px at 100% 0%,rgba(212,175,55,.055),transparent 60%),var(--navy-800);
+  color:var(--cream);
+  font-family:var(--font-sans);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;}
+a{color:inherit;}
+button{font:inherit;}
+h1,h2,h3,p,ul,dl,dd,dt{margin:0;}
+ul{padding:0;}
+[hidden]{display:none !important;}
+html[data-lang="ko"] .lang-en{display:none !important;}
+html[data-lang="en"] .lang-ko{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold);color:var(--navy-900);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s ease;}
+.skip-link:focus{top:10px;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.link-btn{appearance:none;border:0;background:transparent;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:50;height:var(--header-h);background:rgba(10,19,34,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-gold);}
+.header-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream);min-width:0;}
+.brand-mark{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:9px;background:rgba(212,175,55,.09);color:var(--gold);font-family:var(--font-serif);font-weight:700;font-size:19px;line-height:1;}
+.brand-text{display:flex;flex-direction:column;min-width:0;}
+.brand-name{font-family:var(--font-serif);font-weight:700;font-size:15.5px;letter-spacing:.17em;line-height:1.1;white-space:nowrap;}
+.brand-sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--muted-2);margin-top:3px;white-space:nowrap;}
+.lang-toggle{flex:0 0 auto;display:inline-flex;align-items:center;padding:3px;border:1px solid var(--line-gold);border-radius:999px;background:rgba(255,255,255,.03);}
+.lang-btn{appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--font-sans);font-size:12px;font-weight:700;letter-spacing:.09em;line-height:1;padding:0 13px;height:34px;min-width:48px;border-radius:999px;cursor:pointer;transition:background .15s ease,color .15s ease;}
+.lang-btn:hover{color:var(--cream);}
+.lang-btn[aria-pressed="true"]{background:var(--gold);color:var(--navy-900);}
+.lang-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 420px at 86% -12%,rgba(212,175,55,.17),transparent 62%),
+  radial-gradient(720px 420px at -5% 112%,rgba(38,84,158,.25),transparent 66%),
+  linear-gradient(180deg,#0B1628 0%,#0F1B2D 100%);}
+.hero::after{content:"";position:absolute;right:-200px;top:-320px;width:680px;height:680px;border-radius:50%;border:1px solid rgba(212,175,55,.16);box-shadow:0 0 0 64px rgba(212,175,55,.035),0 0 0 150px rgba(212,175,55,.025);pointer-events:none;}
+.hero-inner{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:46px 24px 36px;}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:700;letter-spacing:.19em;color:var(--gold);text-transform:uppercase;}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);}
+.hero-title{margin:16px 0 14px;font-size:clamp(30px,4.6vw,52px);line-height:1.14;letter-spacing:-.03em;font-weight:800;color:var(--cream);word-break:keep-all;}
+.hero-title em{font-style:normal;color:var(--gold);}
+.hero-lead{max-width:700px;color:var(--muted);font-size:clamp(14px,1.5vw,16.5px);line-height:1.75;word-break:keep-all;}
+.hero-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.hero-chips li{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:12px;font-weight:600;color:var(--cream);}
+.hero-chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:0 0 auto;}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+main.wrap{padding-top:22px;padding-bottom:8px;}
+
+/* ---------- Tabs ---------- */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px;}
+.tab-btn{appearance:none;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 15px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));color:var(--cream);cursor:pointer;min-width:0;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease,transform .15s ease;}
+.tab-btn:hover{border-color:var(--line-gold);transform:translateY(-1px);}
+.tab-btn.is-active{border-color:var(--gold);background:linear-gradient(180deg,rgba(212,175,55,.16),rgba(212,175,55,.045));box-shadow:0 10px 30px rgba(212,175,55,.10);}
+.tab-icon{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line-gold);background:rgba(212,175,55,.08);color:var(--gold);}
+.tab-icon svg{width:21px;height:21px;display:block;}
+.tab-btn.is-active .tab-icon{background:var(--gold);color:var(--navy-900);border-color:var(--gold);}
+.tab-text{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.tab-label{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.25;word-break:keep-all;}
+.tab-sub{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap;}
+.tab-arrow{margin-left:auto;color:var(--muted-2);font-size:14px;line-height:1;flex:0 0 auto;}
+.tab-btn.is-active .tab-arrow{color:var(--gold);}
+
+/* ---------- Panel head ---------- */
+.panel{padding:4px 0 10px;}
+.panel-head{margin:0 0 16px;max-width:800px;}
+.section-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.17em;color:var(--gold);text-transform:uppercase;}
+.section-kicker span{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 6px;border:1px solid var(--line-gold);border-radius:999px;font-size:10px;letter-spacing:.05em;color:var(--gold-soft);}
+.panel-title{margin-top:8px;font-size:clamp(23px,3vw,33px);font-weight:800;letter-spacing:-.025em;line-height:1.22;word-break:keep-all;}
+.panel-desc{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.7;word-break:keep-all;}
+.panel-desc strong{color:var(--cream);font-weight:700;}
+.lang-hint{margin-top:11px;padding:8px 12px;border:1px dashed var(--line-gold);border-radius:10px;background:rgba(212,175,55,.05);font-size:12.5px;line-height:1.6;color:var(--gold-soft);}
+.lang-hint .link-btn{white-space:nowrap;}
+
+/* ---------- Cards & grids ---------- */
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start;}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0;}
+.card-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;}
+.card-title{font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+.card-reset{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;border-radius:999px;padding:6px 11px;cursor:pointer;transition:border-color .15s ease,color .15s ease;}
+.card-reset:hover{border-color:var(--gold);color:var(--gold-soft);}
+.result-stack{min-width:0;}
+@media (min-width:961px){.result-stack{position:sticky;top:82px;}}
+
+/* ---------- Fields ---------- */
+.field{margin-bottom:15px;min-width:0;}
+.field:last-child{margin-bottom:0;}
+.field-grid.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:15px;}
+.field-grid.two .field{margin-bottom:0;}
+.field-label-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:7px;}
+.field-label-row .field-label{margin-bottom:0;}
+.field-label{display:block;font-size:12.5px;font-weight:700;color:var(--cream);letter-spacing:.01em;margin-bottom:7px;}
+.field-label em{font-style:normal;color:var(--muted-2);font-weight:600;margin-left:4px;font-size:11px;}
+.field-help{margin-top:6px;font-size:11.5px;line-height:1.5;color:var(--muted-2);word-break:keep-all;}
+.field-sum{font-size:11.5px;color:var(--muted);white-space:nowrap;}
+.field-sum b{color:var(--gold-soft);font-weight:700;font-variant-numeric:tabular-nums;}
+
+.input-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.input-row .input-affix{flex:1 1 140px;min-width:0;}
+.input-affix{position:relative;display:flex;align-items:center;min-width:0;}
+.input-affix input{width:100%;height:46px;padding:0 36px 0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:rgba(8,16,30,.72);color:var(--cream);font-family:var(--font-sans);font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums;transition:border-color .15s ease,box-shadow .15s ease;}
+.input-affix input::placeholder{color:var(--muted-2);font-weight:500;}
+.input-affix > span{position:absolute;right:13px;font-size:12.5px;font-weight:600;color:var(--muted-2);pointer-events:none;}
+.input-affix input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15);}
+.input-affix.is-prefix input{padding:0 14px 0 30px;}
+.input-affix.is-prefix > span{left:13px;right:auto;}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+input[type=number]{-moz-appearance:textfield;appearance:textfield;}
+
+.seg-control{display:inline-flex;padding:3px;border-radius:12px;border:1px solid var(--line-gold);background:rgba(255,255,255,.03);min-width:0;}
+.seg-control.seg-wide{display:grid;grid-template-columns:1fr 1fr;width:100%;}
+.seg-opt{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease;text-align:center;}
+.seg-opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;}
+.seg-opt:has(input:checked){background:var(--gold);color:var(--navy-900);}
+.seg-opt:has(input:focus-visible){outline:2px solid var(--cream);outline-offset:2px;}
+
+.select-wrap{position:relative;}
+.select-wrap select{width:100%;height:46px;padding:0 34px 0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:rgba(8,16,30,.72);color:var(--cream);font-family:var(--font-sans);font-size:14.5px;font-weight:600;appearance:none;-webkit-appearance:none;cursor:pointer;}
+.select-wrap select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15);}
+.select-wrap::after{content:"▾";position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted-2);font-size:13px;pointer-events:none;}
+.select-wrap option{background:#0F1B2D;color:#F6F1E7;}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0;display:block;}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--gold) var(--fill,50%),rgba(255,255,255,.12) var(--fill,50%));}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--cream);border:3px solid var(--gold);box-shadow:0 3px 10px rgba(0,0,0,.35);}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:rgba(255,255,255,.12);}
+input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:var(--gold);}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--gold);}
+input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px;}
+.slider-out{font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--gold-soft);line-height:1;}
+
+/* ---------- Cost rows ---------- */
+.cost-list{display:flex;flex-direction:column;gap:8px;}
+.cost-row{display:grid;grid-template-columns:minmax(0,1fr) 128px 36px;gap:8px;align-items:center;}
+.cost-name{width:100%;height:44px;padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,.13);background:rgba(8,16,30,.72);color:var(--cream);font-family:var(--font-sans);font-size:14px;font-weight:600;}
+.cost-name::placeholder{color:var(--muted-2);font-weight:500;}
+.cost-name:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15);}
+.cost-amt input{height:44px;padding:0 28px 0 11px;font-size:14px;}
+.cost-amt > span{right:10px;font-size:11px;}
+.row-del{appearance:none;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;}
+.row-del:hover{border-color:var(--red);color:var(--red);}
+.btn-add{appearance:none;margin-top:10px;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px dashed var(--line-gold);background:rgba(212,175,55,.05);color:var(--gold-soft);font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .15s ease,background .15s ease;}
+.btn-add:hover{border-style:solid;background:rgba(212,175,55,.12);}
+
+/* ---------- Results ---------- */
+.result-hero{border:1px solid var(--line-gold);background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(212,175,55,.03) 55%,rgba(255,255,255,.02));border-radius:16px;padding:18px 18px 16px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;}
+.result-hero > div:first-child{min-width:0;}
+.result-label{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--gold-soft);}
+.result-label-sub{color:var(--muted);font-weight:600;margin-left:4px;}
+.result-big{margin-top:5px;font-family:var(--font-serif);font-weight:700;font-size:clamp(32px,4.3vw,46px);line-height:1.06;letter-spacing:-.01em;color:var(--cream);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.result-big small{font-family:var(--font-sans);font-size:15px;font-weight:700;color:var(--gold-soft);margin-left:3px;}
+.result-big .cur{font-size:.62em;color:var(--gold-soft);margin-right:2px;}
+.result-big .is-neg{color:var(--red);}
+.result-sub{margin-top:6px;font-size:12.5px;color:var(--muted);word-break:keep-all;}
+.result-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);white-space:nowrap;line-height:1.2;}
+.pill.is-good{color:#8FE7B8;border-color:rgba(99,214,155,.42);background:rgba(99,214,155,.1);}
+.pill.is-warn{color:#FFD38A;border-color:rgba(240,180,90,.42);background:rgba(240,180,90,.1);}
+.pill.is-gold{color:var(--gold-soft);border-color:var(--line-gold);background:rgba(212,175,55,.08);}
+
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+.stat{border:1px solid var(--line);border-radius:14px;background:rgba(8,16,30,.42);padding:12px 14px;min-width:0;}
+.stat-label{font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--muted-2);line-height:1.35;}
+.stat-value{margin-top:4px;font-family:var(--font-serif);font-size:clamp(18px,2.4vw,26px);font-weight:700;line-height:1.15;color:var(--cream);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.stat-value small{font-family:var(--font-sans);font-size:11.5px;font-weight:700;margin-left:3px;color:var(--gold-soft);}
+.stat-value .is-neg{color:var(--red);}
+.stat-note{margin-top:4px;font-size:10.5px;color:var(--muted-2);line-height:1.45;word-break:keep-all;}
+.stat-grid.is-compact .stat{padding:10px 12px;background:transparent;}
+.stat-grid.is-compact .stat-value{font-size:clamp(17px,2.1vw,22px);}
+
+/* ---------- Split bar & legend ---------- */
+.bar-block{margin-top:4px;margin-bottom:12px;}
+.split-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.07);}
+.seg{display:block;height:100%;width:0;transition:width .25s ease;}
+.seg-direct,.dot-direct{background:linear-gradient(180deg,#E6C55E,#C9A233);}
+.seg-fees,.dot-fees{background:var(--blue);}
+.seg-profit,.dot-profit{background:var(--green);}
+.seg-vat,.dot-vat{background:linear-gradient(180deg,#E6C55E,#C9A233);}
+.seg-income,.dot-income{background:var(--blue);}
+.seg-usable,.dot-usable{background:var(--green);}
+.seg-se,.dot-se{background:linear-gradient(180deg,#E6C55E,#C9A233);}
+.seg-federal,.dot-federal{background:var(--blue);}
+.seg-state,.dot-state{background:var(--purple);}
+.seg-takehome,.dot-takehome{background:var(--green);}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:9px;font-size:11.5px;color:var(--muted);}
+.legend li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.legend b{color:var(--cream);font-weight:700;font-variant-numeric:tabular-nums;}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto;}
+.bar-empty{margin-top:2px;margin-bottom:12px;font-size:11.5px;color:var(--muted-2);}
+
+/* ---------- Breakdown ---------- */
+.breakdown{border-top:1px solid var(--line);padding-top:8px;}
+.bd-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06);font-size:12.5px;}
+.bd-row:last-child{border-bottom:0;}
+.bd-row dt{color:var(--muted);font-weight:600;min-width:0;}
+.bd-row dd{font-weight:700;color:var(--cream);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;}
+.bd-row dd .is-neg{color:var(--red);}
+.bd-row.is-total{border-bottom:0;border-top:1px solid var(--line-gold);margin-top:4px;padding-top:8px;}
+.bd-row.is-total dt{color:var(--cream);font-weight:700;}
+.bd-row.is-total dd{font-size:14.5px;color:var(--gold-soft);}
+.bd-row.is-sub dd{font-weight:600;color:var(--muted);font-size:11.5px;}
+.bd-row.is-sub dt{padding-left:10px;font-weight:500;color:var(--muted-2);}
+
+/* ---------- CTA ---------- */
+.cta-banner{margin-top:16px;border:1px solid var(--line-gold);border-radius:var(--radius);padding:22px 24px;background:radial-gradient(600px 200px at 100% 0%,rgba(212,175,55,.16),transparent 65%),linear-gradient(180deg,rgba(20,35,58,.9),rgba(15,27,45,.9));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
+.cta-copy{flex:1 1 320px;min-width:0;}
+.cta-kicker{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;}
+.cta-title{margin-top:6px;font-size:clamp(18px,2.2vw,23px);font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all;}
+.cta-desc{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.6;max-width:620px;word-break:keep-all;}
+.cta-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:0 1 auto;}
+.cta-note{flex-basis:100%;font-size:11px;color:var(--muted-2);margin-top:-6px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid transparent;font-family:var(--font-sans);font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease;}
+.btn-gold{background:linear-gradient(180deg,#E6C55E,#C9A233);color:var(--navy-900);box-shadow:0 8px 24px rgba(212,175,55,.22);}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(212,175,55,.3);}
+.btn-ghost{background:rgba(255,255,255,.03);color:var(--cream);border-color:var(--line-gold);}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(212,175,55,.08);}
+.btn .arrow{font-size:13px;line-height:1;}
+
+.cta-us{flex-direction:column;align-items:stretch;}
+.cta-us .cta-copy{flex:0 0 auto;}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;}
+.product-card{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;border:1px solid var(--line-gold);background:rgba(8,16,30,.5);text-decoration:none;color:var(--cream);transition:border-color .15s ease,transform .15s ease,background .15s ease;}
+.product-card:hover{border-color:var(--gold);transform:translateY(-2px);background:rgba(8,16,30,.72);}
+.product-kicker{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;}
+.product-title{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3;}
+.product-desc{font-size:12.5px;color:var(--muted);line-height:1.55;}
+.product-cta{margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:var(--gold-soft);}
+
+/* ---------- Fineprint & footer ---------- */
+.fineprint{margin-top:12px;padding:12px 14px;border-left:3px solid var(--line-gold);border-radius:0 10px 10px 0;background:rgba(255,255,255,.025);font-size:11.5px;line-height:1.7;color:var(--muted-2);word-break:keep-all;}
+.fineprint strong{color:var(--muted);font-weight:700;}
+.site-footer{margin-top:42px;border-top:1px solid var(--line-gold);background:rgba(10,19,34,.75);}
+.footer-inner{max-width:var(--maxw);margin:0 auto;padding:26px 24px 34px;display:flex;flex-direction:column;gap:9px;}
+.footer-brand{font-family:var(--font-serif);letter-spacing:.16em;font-size:13px;font-weight:700;color:var(--cream);}
+.footer-text{font-size:11.5px;color:var(--muted-2);line-height:1.7;max-width:900px;word-break:keep-all;}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:4px;font-size:12px;font-weight:600;}
+.footer-links a{color:var(--gold-soft);text-decoration:none;}
+.footer-links a:hover{text-decoration:underline;text-underline-offset:3px;}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .calc-grid{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:760px){
+  .header-inner{padding:0 16px;}
+  .hero-inner{padding:34px 16px 28px;}
+  .wrap{padding:0 16px;}
+  main.wrap{padding-top:16px;}
+  .tabs{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:16px;}
+  .tab-btn{padding:11px 13px;}
+  .card{padding:16px;}
+  .cta-banner{padding:18px;}
+  .product-grid{grid-template-columns:minmax(0,1fr);}
+  .field-grid.two{grid-template-columns:minmax(0,1fr);}
+  .footer-inner{padding:22px 16px 30px;}
+}
+@media (max-width:420px){
+  .brand-sub{letter-spacing:.05em;}
+  .result-hero{padding:15px 14px 13px;}
+  .result-badges{flex-direction:row;flex-wrap:wrap;align-items:flex-start;}
+  .stat-grid{gap:8px;}
+  .stat{padding:10px 11px;}
+  .cost-row{grid-template-columns:minmax(0,1fr) 104px 34px;gap:6px;}
+  .bd-row{font-size:12px;}
+  .btn{width:100%;}
+  .cta-actions{width:100%;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip.label">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#cafe" aria-label="NINE COMPANY Free Calculators">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-text">
+        <span class="brand-name">NINE COMPANY</span>
+        <span class="brand-sub" data-i18n="brand.sub">FREE CALCULATORS</span>
+      </span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn" data-lang-btn="ko" aria-pressed="true" lang="ko">KO</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow" data-i18n="hero.eyebrow">FREE TOOLS · 가입 없음 · 0원</p>
+    <h1 class="hero-title" data-i18n-html="hero.titleHtml">사장님·프리랜서를 위한 <em>무료 계산기 3종</em></h1>
+    <p class="hero-lead" data-i18n="hero.lead">카페 메뉴 원가와 마진, 1인 사업자의 부가세·종합소득세 적립, 미국 1099 프리랜서 세금까지 — 가입 없이 브라우저에서 바로 계산합니다. 입력한 값은 어디에도 전송되지 않습니다.</p>
+    <ul class="hero-chips">
+      <li data-i18n="hero.chip1">가입·이메일 입력 없음</li>
+      <li data-i18n="hero.chip2">계산은 브라우저에서만</li>
+      <li data-i18n="hero.chip3">참고용 추정 · 세무 자문 아님</li>
+    </ul>
+  </div>
+</section>
+
+<main id="main" class="wrap">
+  <div class="tabs" role="tablist" aria-label="계산기 선택" data-i18n-aria="tabs.label">
+    <button type="button" class="tab-btn is-active" id="tab-cafe" role="tab" aria-selected="true" aria-controls="panel-cafe" data-tab="cafe" tabindex="0">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8Z"/><path d="M17 9h1a2.6 2.6 0 0 1 0 5.2h-1"/><path d="M8.3 3.2c0 1-.8 1.4-.8 2.4M12 3.2c0 1-.8 1.4-.8 2.4"/></svg></span>
+      <span class="tab-text">
+        <span class="tab-label" data-i18n="tab.cafe.label">카페 메뉴 원가·마진</span>
+        <span class="tab-sub" data-i18n="tab.cafe.sub">KR · 사장님</span>
+      </span>
+      <span class="tab-arrow" aria-hidden="true">→</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-tax-kr" role="tab" aria-selected="false" aria-controls="panel-tax-kr" data-tab="tax-kr" tabindex="-1">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+      <span class="tab-text">
+        <span class="tab-label" data-i18n="tab.taxkr.label">1인 사업자 세금 적립</span>
+        <span class="tab-sub" data-i18n="tab.taxkr.sub">KR · 프리랜서</span>
+      </span>
+      <span class="tab-arrow" aria-hidden="true">→</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-tax-us" role="tab" aria-selected="false" aria-controls="panel-tax-us" data-tab="tax-us" tabindex="-1">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.2v11.6M15 9.4c0-1.2-1.3-2-3-2s-3 .8-3 2 1.2 1.7 3 2 3 .9 3 2-1.3 2-3 2-3-.8-3-2"/></svg></span>
+      <span class="tab-text">
+        <span class="tab-label" data-i18n="tab.us.label">US 1099 Tax &amp; Take-Home</span>
+        <span class="tab-sub" data-i18n="tab.us.sub">EN · 2027 IRS</span>
+      </span>
+      <span class="tab-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+
+  <!-- ============================ PANEL 1 · CAFE ============================ -->
+  <section class="panel" id="panel-cafe" role="tabpanel" aria-labelledby="tab-cafe" data-panel="cafe" lang="ko">
+    <div class="panel-head">
+      <p class="section-kicker"><span>01</span> CAFE MENU COST · KR</p>
+      <h2 class="panel-title">카페 메뉴 원가·마진율 계산기</h2>
+      <p class="panel-desc">판매가와 재료·수수료를 넣으면 <strong>건당 순이익</strong>과 <strong>목표 마진율 기준 권장 판매가</strong>를 바로 계산합니다. 부가세 포함·별도와 카드·배달앱 수수료까지 반영합니다.</p>
+      <p class="lang-hint lang-en">This calculator is in Korean — written for Korean cafés and shops. <button type="button" class="link-btn" data-goto-tab="tax-us">Open the US 1099 calculator →</button></p>
+    </div>
+
+    <div class="calc-grid">
+      <form class="card form-card" id="cafe-form" autocomplete="off" novalidate>
+        <div class="card-title-row">
+          <h3 class="card-title">입력</h3>
+          <button type="button" class="card-reset" id="cafe-reset">초기값으로</button>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="cafe-price">판매가</label>
+          <div class="input-row">
+            <div class="input-affix"><input id="cafe-price" type="number" inputmode="numeric" min="0" step="100" value="4500"><span>원</span></div>
+            <div class="seg-control" role="radiogroup" aria-label="부가세 포함 여부">
+              <label class="seg-opt"><input type="radio" name="cafe-vat" value="included" checked><span>VAT 포함</span></label>
+              <label class="seg-opt"><input type="radio" name="cafe-vat" value="excluded"><span>VAT 별도</span></label>
+            </div>
+          </div>
+          <p class="field-help">카페 메뉴판 가격은 보통 VAT 포함입니다. 세금계산서를 발행한다면 'VAT 별도'를 고르세요.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <span class="field-label" id="cafe-items-label">원가 항목 <em>재료·포장</em></span>
+            <span class="field-sum">합계 <b id="cafe-items-total">2,000</b>원</span>
+          </div>
+          <div class="cost-list" id="cafe-items" role="group" aria-labelledby="cafe-items-label"></div>
+          <button type="button" class="btn-add" id="cafe-add-row">+ 항목 추가</button>
+        </div>
+
+        <div class="field-grid two">
+          <div class="field">
+            <label class="field-label" for="cafe-card">카드 수수료율</label>
+            <div class="input-affix"><input id="cafe-card" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="1.5"><span>%</span></div>
+            <p class="field-help">일반 카드 가맹점 1~2%대 · 기본 1.5%</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="cafe-delivery">배달앱 수수료율 <em>선택</em></label>
+            <div class="input-affix"><input id="cafe-delivery" type="number" inputmode="decimal" min="0" max="40" step="0.1" value="0"><span>%</span></div>
+            <p class="field-help">배달 판매가 없으면 0으로 두세요</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="cafe-target">목표 마진율</label>
+            <output class="slider-out" id="cafe-target-out" for="cafe-target">60%</output>
+          </div>
+          <input type="range" id="cafe-target" min="0" max="90" step="1" value="60">
+          <p class="field-help">부가세 제외 매출 기준 · 이 마진율을 만족하는 권장 판매가를 계산합니다.</p>
+        </div>
+      </form>
+
+      <div class="result-stack">
+        <div class="card result-card">
+          <div class="result-hero">
+            <div>
+              <p class="result-label">건당 순이익 <span class="result-label-sub">부가세 제외 매출 기준</span></p>
+              <p class="result-big"><span id="cafe-profit">2,023</span><small>원</small></p>
+              <p class="result-sub" id="cafe-profit-note">판매가 4,500원 · 공급가 4,091원</p>
+            </div>
+            <div class="result-badges">
+              <span class="pill is-warn" id="cafe-status">목표까지 10.5%p 부족</span>
+              <span class="pill is-gold" id="cafe-margin-pill">마진율 49.5%</span>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat"><p class="stat-label">총 원가</p><p class="stat-value"><span id="cafe-total-cost">2,068</span><small>원</small></p><p class="stat-note" id="cafe-total-cost-note">재료 2,000원 + 수수료 68원</p></div>
+            <div class="stat"><p class="stat-label">원가율</p><p class="stat-value"><span id="cafe-cost-rate">50.5</span><small>%</small></p><p class="stat-note">총 원가 ÷ 부가세 제외 매출</p></div>
+            <div class="stat"><p class="stat-label">권장 판매가</p><p class="stat-value"><span id="cafe-recommended">5,800</span><small>원</small></p><p class="stat-note" id="cafe-recommended-note">목표 마진 60% · VAT 포함 기준</p></div>
+            <div class="stat"><p class="stat-label">부가세 제외 매출</p><p class="stat-value"><span id="cafe-supply">4,091</span><small>원</small></p><p class="stat-note" id="cafe-supply-note">VAT 409원 제외</p></div>
+          </div>
+
+          <div class="bar-block">
+            <div class="split-bar" aria-hidden="true">
+              <span class="seg seg-direct" id="cafe-bar-direct"></span>
+              <span class="seg seg-fees" id="cafe-bar-fees"></span>
+              <span class="seg seg-profit" id="cafe-bar-profit"></span>
+            </div>
+            <ul class="legend">
+              <li><i class="dot dot-direct"></i>재료·포장 <b id="cafe-legend-direct">48.9%</b></li>
+              <li><i class="dot dot-fees"></i>수수료 <b id="cafe-legend-fees">1.7%</b></li>
+              <li><i class="dot dot-profit"></i>순이익 <b id="cafe-legend-profit">49.5%</b></li>
+            </ul>
+          </div>
+
+          <dl class="breakdown">
+            <div class="bd-row"><dt>판매가</dt><dd id="cafe-bd-price">4,500원</dd></div>
+            <div class="bd-row"><dt id="cafe-bd-vat-label">부가세 (판매가에 포함)</dt><dd id="cafe-bd-vat">−409원</dd></div>
+            <div class="bd-row"><dt>부가세 제외 매출 (공급가)</dt><dd id="cafe-bd-supply">4,091원</dd></div>
+            <div class="bd-row"><dt>재료·포장 원가</dt><dd id="cafe-bd-direct">−2,000원</dd></div>
+            <div class="bd-row"><dt>결제·배달 수수료</dt><dd id="cafe-bd-fees">−68원</dd></div>
+            <div class="bd-row"><dt>총 원가</dt><dd id="cafe-bd-total">−2,068원</dd></div>
+            <div class="bd-row is-total"><dt>건당 순이익</dt><dd id="cafe-bd-profit">2,023원</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div class="cta-copy">
+        <p class="cta-kicker" data-i18n="cta.cafe.kicker">NINE COMPANY · 1인 사장님 도구함</p>
+        <h3 class="cta-title" data-i18n="cta.cafe.title">메뉴 원가·마진을 매달 엑셀로 자동 관리하고 싶다면</h3>
+        <p class="cta-desc" data-i18n="cta.cafe.desc">크몽 판매중 · 1인 사장님 엑셀 자동계산 4종 + AI 홍보문구 세팅 — 9,000원</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-gold" href="https://kmong.com/gig/997938" target="_blank" rel="noopener"><span data-i18n="cta.cafe.btn">크몽에서 구매 · 9,000원</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="https://koodonggeol98.github.io/nine-company-hub/" target="_blank" rel="noopener"><span data-i18n="cta.cafe.btn2">NINE COMPANY 링크허브</span><span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <p class="cta-note" data-i18n="cta.cafe.note">가격·구성은 크몽 페이지에서 확인하세요.</p>
+    </div>
+    <p class="fineprint"><strong>참고용 안내:</strong> 이 계산기는 직접 입력한 판매가·원가·수수료율을 단순 계산한 참고용 도구입니다. 실제 정산·수수료율·부가세 신고 방식에 따라 금액이 달라질 수 있으며 세무·회계 자문이 아닙니다.</p>
+  </section>
+
+  <!-- ============================ PANEL 2 · KR TAX ============================ -->
+  <section class="panel" id="panel-tax-kr" role="tabpanel" aria-labelledby="tab-tax-kr" data-panel="tax-kr" lang="ko" hidden>
+    <div class="panel-head">
+      <p class="section-kicker"><span>02</span> SOLO BUSINESS TAX RESERVE · KR</p>
+      <h2 class="panel-title">1인 사업자·프리랜서 예상 세금 적립 계산기</h2>
+      <p class="panel-desc">월 매출과 매입·경비를 넣으면 <strong>부가세·종합소득세로 미리 적립해 둘 금액</strong>과 <strong>실제 쓸 수 있는 순현금</strong>을 보여 줍니다. 일반과세·간이과세 모두 지원합니다.</p>
+      <p class="lang-hint lang-en">This calculator is in Korean — written for Korean sole proprietors and freelancers. <button type="button" class="link-btn" data-goto-tab="tax-us">Open the US 1099 calculator →</button></p>
+    </div>
+
+    <div class="calc-grid">
+      <form class="card form-card" id="tax-form" autocomplete="off" novalidate>
+        <div class="card-title-row">
+          <h3 class="card-title">입력</h3>
+          <button type="button" class="card-reset" id="tax-reset">초기값으로</button>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="tax-sales">월 매출</label>
+            <div class="seg-control seg-mini" role="radiogroup" aria-label="입력 금액 부가세 기준">
+              <label class="seg-opt"><input type="radio" name="tax-vat" value="included" checked><span>부가세 포함</span></label>
+              <label class="seg-opt"><input type="radio" name="tax-vat" value="excluded"><span>부가세 별도</span></label>
+            </div>
+          </div>
+          <div class="input-affix"><input id="tax-sales" type="number" inputmode="numeric" min="0" step="10000" value="5000000"><span>원</span></div>
+          <p class="field-help">한 달 매출 합계 — 위에서 고른 부가세 기준으로 입력하세요.</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="tax-purchases">월 매입·경비</label>
+          <div class="input-affix"><input id="tax-purchases" type="number" inputmode="numeric" min="0" step="10000" value="1500000"><span>원</span></div>
+          <p class="field-help">재료·부자재·임차료·광고비 등 한 달 지출 (매출과 같은 부가세 기준)</p>
+        </div>
+
+        <div class="field-grid two">
+          <div class="field">
+            <span class="field-label" id="tax-biz-label">과세유형</span>
+            <div class="seg-control seg-wide" role="radiogroup" aria-labelledby="tax-biz-label">
+              <label class="seg-opt"><input type="radio" name="tax-biz" value="general" checked><span>일반과세 10%</span></label>
+              <label class="seg-opt"><input type="radio" name="tax-biz" value="simple"><span>간이과세</span></label>
+            </div>
+          </div>
+          <div class="field" id="tax-simple-wrap" hidden>
+            <label class="field-label" for="tax-simple-rate">간이과세 업종 부가세율</label>
+            <div class="select-wrap">
+              <select id="tax-simple-rate">
+                <option value="1.5">1.5%</option>
+                <option value="2">2%</option>
+                <option value="3" selected>3%</option>
+                <option value="4">4%</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="tax-income-rate">종합소득세 적립률</label>
+            <output class="slider-out" id="tax-income-out" for="tax-income-rate">15%</output>
+          </div>
+          <input type="range" id="tax-income-rate" min="0" max="30" step="1" value="15">
+          <p class="field-help">월 순수익(매출−매입, 부가세 제외)의 몇 %를 종소세로 적립할지 정합니다. 흔히 10~20%를 권합니다.</p>
+        </div>
+      </form>
+
+      <div class="result-stack">
+        <div class="card result-card">
+          <div class="result-hero">
+            <div>
+              <p class="result-label">실제 사용 가능 순현금 <span class="result-label-sub">월 · 세금 적립 후</span></p>
+              <p class="result-big"><span id="tax-usable">2,704,545</span><small>원</small></p>
+              <p class="result-sub" id="tax-usable-note">월 순수익 3,181,818원 · 매출 대비 세금 17.5%</p>
+            </div>
+            <div class="result-badges"><span class="pill is-gold" id="tax-type-pill">일반과세 · 부가세 10%</span></div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat"><p class="stat-label">월 예상 부가세 적립액</p><p class="stat-value"><span id="tax-vat">318,182</span><small>원</small></p><p class="stat-note" id="tax-vat-note">일반과세 (매출−매입)×10%</p></div>
+            <div class="stat"><p class="stat-label">월 예상 종소세 적립액</p><p class="stat-value"><span id="tax-income">477,273</span><small>원</small></p><p class="stat-note" id="tax-income-note">순수익의 15%</p></div>
+            <div class="stat"><p class="stat-label">연 누적 세금 적립액</p><p class="stat-value"><span id="tax-annual">9,545,455</span><small>원</small></p><p class="stat-note">(부가세 + 종소세) × 12개월</p></div>
+            <div class="stat"><p class="stat-label">월 순수익</p><p class="stat-value"><span id="tax-net-income">3,181,818</span><small>원</small></p><p class="stat-note">부가세 제외 매출 − 매입</p></div>
+          </div>
+
+          <div class="bar-block" id="tax-bar-block">
+            <div class="split-bar" aria-hidden="true">
+              <span class="seg seg-vat" id="tax-bar-vat"></span>
+              <span class="seg seg-income" id="tax-bar-income"></span>
+              <span class="seg seg-usable" id="tax-bar-usable"></span>
+            </div>
+            <ul class="legend">
+              <li><i class="dot dot-vat"></i>부가세 <b id="tax-legend-vat">9.1%</b></li>
+              <li><i class="dot dot-income"></i>종소세 <b id="tax-legend-income">13.6%</b></li>
+              <li><i class="dot dot-usable"></i>사용 가능 <b id="tax-legend-usable">77.3%</b></li>
+            </ul>
+          </div>
+          <p class="bar-empty" id="tax-bar-empty" hidden>매입이 매출보다 커서 현금 흐름이 적자입니다. 세금 적립 막대를 표시할 수 없어요.</p>
+
+          <dl class="breakdown">
+            <div class="bd-row"><dt>월 매출 (부가세 제외 공급가)</dt><dd id="tax-bd-sales">4,545,455원</dd></div>
+            <div class="bd-row"><dt>월 매입·경비 (부가세 제외)</dt><dd id="tax-bd-purchases">−1,363,636원</dd></div>
+            <div class="bd-row"><dt>월 순수익 (공급가 기준)</dt><dd id="tax-bd-net">3,181,818원</dd></div>
+            <div class="bd-row"><dt>− 부가세 적립</dt><dd id="tax-bd-vat">−318,182원</dd></div>
+            <div class="bd-row"><dt>− 종합소득세 적립</dt><dd id="tax-bd-income">−477,273원</dd></div>
+            <div class="bd-row is-total"><dt>월 사용 가능 순현금</dt><dd id="tax-bd-usable">2,704,545원</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div class="cta-copy">
+        <p class="cta-kicker" data-i18n="cta.taxkr.kicker">NINE COMPANY · 1인 사장님 도구함</p>
+        <h3 class="cta-title" data-i18n="cta.taxkr.title">부가세·종소세, 매달 엑셀로 자동 적립해 두고 싶다면</h3>
+        <p class="cta-desc" data-i18n="cta.taxkr.desc">1인 사장님 도구함 — 엑셀 자동계산·가계부·플래너 등 NINE COMPANY 디지털 상품 전체 보기</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-gold" href="https://koodonggeol98.github.io/nine-company-hub/" target="_blank" rel="noopener"><span data-i18n="cta.taxkr.btn">링크허브에서 전체 상품 보기</span><span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="fineprint"><strong>참고용 · 세무 자문 아님:</strong> 이 계산기는 단순화한 추정 도구로, 세무 자문을 대체하지 않습니다. 실제 부가세·종합소득세는 매입세액 공제, 의제매입세액, 감면·공제, 지방소득세, 신고·납부 일정(부가세는 보통 연 2회 신고, 종소세는 다음 해 5월 신고)에 따라 달라질 수 있습니다. 신고·납부 전 세무사 또는 홈택스·국세청 안내를 확인하세요.</p>
+  </section>
+
+  <!-- ============================ PANEL 3 · US 1099 ============================ -->
+  <section class="panel" id="panel-tax-us" role="tabpanel" aria-labelledby="tab-tax-us" data-panel="tax-us" lang="en" hidden>
+    <div class="panel-head">
+      <p class="section-kicker"><span>03</span> US 1099 TAX · EN</p>
+      <h2 class="panel-title">US 1099 Freelancer Tax &amp; Take-Home Calculator</h2>
+      <p class="panel-desc">Estimate your <strong>2027 self-employment tax</strong>, <strong>federal &amp; state income tax</strong>, <strong>quarterly estimated payments</strong>, and <strong>monthly take-home pay</strong> in seconds — built on IRS Rev. Proc. 2026-35 (tax year 2027) and the 2027 Social Security wage base.</p>
+      <p class="lang-hint lang-ko" lang="ko">미국 1099 프리랜서를 위한 영어 계산기입니다. 2027년 연방 세율(IRS Rev. Proc. 2026-35) 기준으로 계산합니다.</p>
+    </div>
+
+    <div class="calc-grid">
+      <form class="card form-card" id="us-form" autocomplete="off" novalidate>
+        <div class="card-title-row">
+          <h3 class="card-title">Inputs</h3>
+          <button type="button" class="card-reset" id="us-reset">Reset</button>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="us-gross">Annual Gross Income (1099 / Schedule C)</label>
+          <div class="input-affix is-prefix"><span>$</span><input id="us-gross" type="number" inputmode="decimal" min="0" step="1000" value="85000"></div>
+          <p class="field-help">Total 1099-NEC / 1099-K revenue before business expenses.</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="us-expenses">Deductible Business Expenses</label>
+          <div class="input-affix is-prefix"><span>$</span><input id="us-expenses" type="number" inputmode="decimal" min="0" step="500" value="12000"></div>
+          <p class="field-help">Software, home office, mileage, supplies, contractor pay, etc.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="us-status-label">Filing Status</span>
+          <div class="seg-control seg-wide" role="radiogroup" aria-labelledby="us-status-label">
+            <label class="seg-opt"><input type="radio" name="us-status" value="single" checked><span>Single</span></label>
+            <label class="seg-opt"><input type="radio" name="us-status" value="married"><span>Married Filing Jointly</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="us-state">State Income Tax Rate</label>
+          <div class="input-affix"><input id="us-state" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="5"><span>%</span></div>
+          <p class="field-help">Flat assumption on net profit. Use 0% for no-income-tax states (e.g., TX, FL, WA, NV).</p>
+        </div>
+      </form>
+
+      <div class="result-stack">
+        <div class="card result-card">
+          <div class="result-hero">
+            <div>
+              <p class="result-label">Estimated Net Take-Home <span class="result-label-sub">annual · after all estimated taxes</span></p>
+              <p class="result-big"><span class="cur">$</span><span id="us-takehome">53,142</span></p>
+              <p class="result-sub" id="us-takehome-sub">≈ $4,429 / month · effective tax rate 27.2%</p>
+            </div>
+            <div class="result-badges">
+              <span class="pill is-gold" id="us-effective-pill">27.2% effective tax rate</span>
+              <span class="pill" id="us-bracket-pill">12% marginal federal bracket</span>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat"><p class="stat-label">Estimated Self-Employment Tax</p><p class="stat-value"><small class="pre">$</small><span id="us-se">10,315</span></p><p class="stat-note" id="us-se-note">12.4% Social Security (capped at $192,300) + 2.9% Medicare</p></div>
+            <div class="stat"><p class="stat-label">Estimated Federal Income Tax</p><p class="stat-value"><small class="pre">$</small><span id="us-federal">5,893</span></p><p class="stat-note" id="us-federal-note">2027 brackets · Single · standard deduction $16,600</p></div>
+            <div class="stat"><p class="stat-label">Estimated State Income Tax</p><p class="stat-value"><small class="pre">$</small><span id="us-state-tax">3,650</span></p><p class="stat-note" id="us-state-tax-note">5.0% of net profit</p></div>
+            <div class="stat"><p class="stat-label">Total Estimated Tax</p><p class="stat-value"><small class="pre">$</small><span id="us-total-tax">19,858</span></p><p class="stat-note" id="us-total-tax-note">SE + federal + state · 27.2% of net profit</p></div>
+          </div>
+
+          <div class="stat-grid is-compact">
+            <div class="stat"><p class="stat-label">Quarterly Estimated Payment (÷ 4)</p><p class="stat-value"><small class="pre">$</small><span id="us-quarterly">4,964</span></p></div>
+            <div class="stat"><p class="stat-label">Monthly Tax Reserve (÷ 12)</p><p class="stat-value"><small class="pre">$</small><span id="us-monthly-reserve">1,655</span></p></div>
+            <div class="stat"><p class="stat-label">Net Profit (after expenses)</p><p class="stat-value"><small class="pre">$</small><span id="us-net-profit">73,000</span></p></div>
+            <div class="stat"><p class="stat-label">Monthly Take-Home</p><p class="stat-value"><small class="pre">$</small><span id="us-monthly-takehome">4,429</span></p></div>
+          </div>
+
+          <div class="bar-block">
+            <div class="split-bar" aria-hidden="true">
+              <span class="seg seg-takehome" id="us-bar-takehome"></span>
+              <span class="seg seg-se" id="us-bar-se"></span>
+              <span class="seg seg-federal" id="us-bar-federal"></span>
+              <span class="seg seg-state" id="us-bar-state"></span>
+            </div>
+            <ul class="legend">
+              <li><i class="dot dot-takehome"></i>Take-home <b id="us-legend-takehome">72.8%</b></li>
+              <li><i class="dot dot-se"></i>SE tax <b id="us-legend-se">14.1%</b></li>
+              <li><i class="dot dot-federal"></i>Federal <b id="us-legend-federal">8.1%</b></li>
+              <li><i class="dot dot-state"></i>State <b id="us-legend-state">5.0%</b></li>
+            </ul>
+          </div>
+
+          <dl class="breakdown">
+            <div class="bd-row"><dt>Net profit (gross − expenses)</dt><dd id="us-bd-profit">$73,000</dd></div>
+            <div class="bd-row is-sub"><dt>Social Security 12.4% (capped)</dt><dd id="us-bd-ss">−$8,360</dd></div>
+            <div class="bd-row is-sub"><dt>Medicare 2.9%</dt><dd id="us-bd-medicare">−$1,955</dd></div>
+            <div class="bd-row is-sub" id="us-bd-addl-row" hidden><dt>Additional Medicare 0.9%</dt><dd id="us-bd-addl">$0</dd></div>
+            <div class="bd-row"><dt>Self-employment tax</dt><dd id="us-bd-se">−$10,315</dd></div>
+            <div class="bd-row"><dt>½ SE tax deduction</dt><dd id="us-bd-seduction">+$5,157</dd></div>
+            <div class="bd-row"><dt>Adjusted gross income</dt><dd id="us-bd-agi">$67,843</dd></div>
+            <div class="bd-row"><dt>Standard deduction</dt><dd id="us-bd-std">−$16,600</dd></div>
+            <div class="bd-row"><dt>Taxable income</dt><dd id="us-bd-taxable">$51,243</dd></div>
+            <div class="bd-row"><dt>Federal income tax (2027 brackets)</dt><dd id="us-bd-federal">−$5,893</dd></div>
+            <div class="bd-row"><dt>State income tax</dt><dd id="us-bd-state">−$3,650</dd></div>
+            <div class="bd-row"><dt>Total estimated tax</dt><dd id="us-bd-total">−$19,858</dd></div>
+            <div class="bd-row is-total"><dt>Net take-home</dt><dd id="us-bd-takehome">$53,142</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner cta-us">
+      <div class="cta-copy">
+        <p class="cta-kicker" data-i18n="cta.us.kicker">NINE COMPANY · GUMROAD</p>
+        <h3 class="cta-title" data-i18n="cta.us.title">Turn these estimates into a real monthly system</h3>
+        <p class="cta-desc" data-i18n="cta.us.desc">Full Excel trackers built for 1099 freelancers — 2027 IRS brackets, Schedule C expense categories, and quarterly payment trackers.</p>
+      </div>
+      <div class="product-grid">
+        <a class="product-card" href="https://koodonggeol.gumroad.com/l/2027-us-freelancer-tax-tracker" target="_blank" rel="noopener">
+          <span class="product-kicker">GUMROAD · $9 · FULL EXCEL TRACKER</span>
+          <span class="product-title">2027 US Freelancer Tax &amp; Expense Tracker</span>
+          <span class="product-desc">5-tab USD Excel workbook: income log, 20 Schedule C expense categories, 2027 tax estimates &amp; all four quarterly payment trackers.</span>
+          <span class="product-cta"><span data-i18n="cta.us.btn1">Get the Excel Tracker</span> <span class="arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="product-card" href="https://koodonggeol.gumroad.com/l/2027-automated-budget-tracker" target="_blank" rel="noopener">
+          <span class="product-kicker">GUMROAD · $9 · AUTOMATED BUDGET</span>
+          <span class="product-title">2027 Automated Budget Tracker</span>
+          <span class="product-desc">17-tab USD Excel workbook: one transaction log feeds 12 monthly budgets, a full-year dashboard, fixed costs &amp; savings goals.</span>
+          <span class="product-cta"><span data-i18n="cta.us.btn2">Get the Budget Tracker</span> <span class="arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </div>
+    <p class="fineprint"><strong>Estimate only — not tax, legal, or financial advice.</strong> Uses 2027 federal brackets and standard deduction from IRS Rev. Proc. 2026-35 ($16,600 Single / $33,200 Married Filing Jointly) and the 2027 Social Security wage base ($192,300). Simplified: assumes no other income or wages, no tax credits, no QBI deduction, no itemized deductions, and a flat state tax on net profit. State rules, local taxes, and your actual situation will change the result. Confirm with a licensed tax professional or IRS guidance before filing or paying.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">NINE COMPANY · FREE CALCULATORS</p>
+    <p class="footer-text" data-i18n="footer.disclaimer">무료 계산기 허브 — 모든 계산은 방문자의 브라우저에서만 실행되며 어떤 개인정보도 수집·전송하지 않습니다. 결과는 참고용 추정치이며 세무·법률·투자 자문이 아닙니다.</p>
+    <p class="footer-text" data-i18n="footer.ai">본 페이지는 AI의 도움을 받아 제작하고 사람이 검수했습니다 · © 2026 NINE COMPANY</p>
+    <nav class="footer-links" aria-label="NINE COMPANY">
+      <a href="https://koodonggeol98.github.io/nine-company-hub/" target="_blank" rel="noopener">Link Hub ↗</a>
+      <a href="https://kmong.com/@NineCompany" target="_blank" rel="noopener">Kmong @NineCompany ↗</a>
+      <a href="https://kmong.com/gig/997938" target="_blank" rel="noopener">Kmong #997938 ↗</a>
+      <a href="https://koodonggeol.gumroad.com/" target="_blank" rel="noopener">Gumroad ↗</a>
+    </nav>
+  </div>
+</footer>
+
+<noscript><p style="max-width:1180px;margin:16px auto;padding:0 24px;color:#E9D18A;">이 페이지의 계산기는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+
+<script src="calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.NineCalc;
+  if (!C) return;
+
+  /* ------------------------------ helpers ------------------------------ */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  var nfKR = new Intl.NumberFormat('ko-KR');
+  var nfUS = new Intl.NumberFormat('en-US');
+
+  function fmtKRWNum(n) { return nfKR.format(Math.round(n)); }
+  function fmtKRW(n) { return nfKR.format(Math.round(n)) + '원'; }
+  function fmtUSNum(n) { return nfUS.format(Math.round(n)); }
+  function fmtUSD(n) {
+    var r = Math.round(n);
+    return (r < 0 ? '-$' : '$') + nfUS.format(Math.abs(r));
+  }
+  function negKRW(n) { return n > 0 ? '−' + fmtKRW(n) : fmtKRW(0); }
+  function posKRW(n) { return n > 0 ? '+' + fmtKRW(n) : fmtKRW(0); }
+  function negUSD(n) { return n > 0 ? '−' + fmtUSD(n) : '$0'; }
+  function posUSD(n) { return n > 0 ? '+' + fmtUSD(n) : '$0'; }
+  function fmtPct(n, d) {
+    var digits = (d === undefined) ? 1 : d;
+    var p = Math.pow(10, digits);
+    var v = Math.round(n * p) / p;
+    if (Object.is(v, -0)) v = 0;
+    return v.toFixed(digits) + '%';
+  }
+  function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+  function setNeg(id, isNeg) { var el = document.getElementById(id); if (el) el.classList.toggle('is-neg', !!isNeg); }
+  function val(id) { var el = document.getElementById(id); var n = el ? parseFloat(el.value) : 0; return Number.isFinite(n) ? n : 0; }
+  function paintRange(el) {
+    if (!el) return;
+    var min = parseFloat(el.min) || 0, max = parseFloat(el.max) || 100, v = parseFloat(el.value) || 0;
+    var pct = max > min ? ((v - min) / (max - min)) * 100 : 0;
+    el.style.setProperty('--fill', Math.max(0, Math.min(100, pct)) + '%');
+  }
+  function pctWidth(el, p) {
+    if (!el) return;
+    var v = Math.max(0, Math.min(100, p));
+    el.style.width = v.toFixed(2) + '%';
+  }
+
+  /* ------------------------------ CAFE: rows ------------------------------ */
+  var CAFE_DEFAULT_ITEMS = [['원두', 800], ['우유', 700], ['시럽', 150], ['컵·빨대·홀더', 350]];
+
+  function addCostRow(name, cost, focus) {
+    var list = $('#cafe-items');
+    var row = document.createElement('div');
+    row.className = 'cost-row';
+    row.innerHTML =
+      '<input class="cost-name" type="text" placeholder="항목명 (예: 원두)" aria-label="원가 항목 이름" maxlength="24">' +
+      '<div class="input-affix cost-amt"><input class="cost-amount" type="number" inputmode="numeric" min="0" step="10" placeholder="0" aria-label="원가 항목 금액 (원)"><span>원</span></div>' +
+      '<button type="button" class="row-del" aria-label="원가 항목 삭제" title="삭제">×</button>';
+    row.querySelector('.cost-name').value = name || '';
+    row.querySelector('.cost-amount').value = (cost === '' || cost === undefined || cost === null) ? '' : cost;
+    list.appendChild(row);
+    if (focus) row.querySelector('.cost-name').focus();
+  }
+  function updateRowButtons() {
+    var rows = $$('#cafe-items .cost-row');
+    rows.forEach(function (row) {
+      var btn = row.querySelector('.row-del');
+      if (btn) btn.hidden = rows.length <= 1;
+    });
+  }
+  function buildDefaultRows() {
+    var list = $('#cafe-items');
+    list.innerHTML = '';
+    CAFE_DEFAULT_ITEMS.forEach(function (it) { addCostRow(it[0], it[1], false); });
+    updateRowButtons();
+  }
+  function readCafeItems() {
+    return $$('#cafe-items .cost-row').map(function (row) {
+      var c = parseFloat(row.querySelector('.cost-amount').value);
+      return { name: row.querySelector('.cost-name').value, cost: Number.isFinite(c) ? c : 0 };
+    });
+  }
+
+  /* ------------------------------ CAFE: render ------------------------------ */
+  function renderCafe() {
+    var targetEl = $('#cafe-target');
+    paintRange(targetEl);
+    var price = val('cafe-price');
+    var vatIncluded = $('input[name="cafe-vat"]:checked').value === 'included';
+    var items = readCafeItems();
+    var cardRate = val('cafe-card');
+    var deliveryRate = val('cafe-delivery');
+    var targetMargin = targetEl ? parseFloat(targetEl.value) || 0 : 0;
+    var r = C.calcCafe({ price: price, vatIncluded: vatIncluded, items: items, cardRate: cardRate, deliveryRate: deliveryRate, targetMargin: targetMargin });
+
+    setText('cafe-items-total', fmtKRWNum(r.directCost));
+    setText('cafe-target-out', targetMargin + '%');
+
+    // hero
+    setText('cafe-profit', fmtKRWNum(r.profit));
+    setNeg('cafe-profit', r.profit < 0);
+    setText('cafe-profit-note', '판매가 ' + fmtKRW(r.price) + ' · 부가세 제외 매출 ' + fmtKRW(r.supplyPrice));
+    setText('cafe-margin-pill', '마진율 ' + fmtPct(r.marginRate));
+
+    var st = $('#cafe-status');
+    st.classList.remove('is-good', 'is-warn', 'is-gold');
+    if (!r.recommendedFeasible) {
+      st.textContent = '목표 마진율이 너무 높아요';
+      st.classList.add('is-warn');
+    } else if (r.targetMet) {
+      st.textContent = '목표 마진 달성';
+      st.classList.add('is-good');
+    } else {
+      st.textContent = '목표까지 ' + Math.abs(r.marginGap).toFixed(1) + '%p 부족';
+      st.classList.add('is-warn');
+    }
+
+    // stats
+    setText('cafe-total-cost', fmtKRWNum(r.totalCost));
+    setText('cafe-total-cost-note', '재료 ' + fmtKRW(r.directCost) + ' + 수수료 ' + fmtKRW(r.fees));
+    setText('cafe-cost-rate', r.costRate.toFixed(1));
+    if (r.recommendedFeasible) {
+      setText('cafe-recommended', fmtKRWNum(r.recommendedPrice));
+      setText('cafe-recommended-note', '목표 마진 ' + targetMargin + '% · VAT ' + (vatIncluded ? '포함' : '별도') + ' 기준');
+    } else {
+      setText('cafe-recommended', '—');
+      setText('cafe-recommended-note', '수수료율이 높아 목표 마진 달성이 불가능해요');
+    }
+    setText('cafe-supply', fmtKRWNum(r.supplyPrice));
+    setText('cafe-supply-note', vatIncluded ? ('VAT ' + fmtKRW(r.vat) + ' 제외') : ('VAT ' + fmtKRW(r.vat) + ' 별도'));
+
+    // bar
+    var barBase = Math.max(r.supplyPrice, r.totalCost) || 1;
+    var wDirect = (r.directCost / barBase) * 100;
+    var wFees = (r.fees / barBase) * 100;
+    var wProfit = (Math.max(0, r.profit) / barBase) * 100;
+    pctWidth($('#cafe-bar-direct'), wDirect);
+    pctWidth($('#cafe-bar-fees'), wFees);
+    pctWidth($('#cafe-bar-profit'), wProfit);
+    setText('cafe-legend-direct', fmtPct(wDirect));
+    setText('cafe-legend-fees', fmtPct(wFees));
+    setText('cafe-legend-profit', fmtPct(wProfit));
+
+    // breakdown
+    setText('cafe-bd-price', fmtKRW(r.price));
+    setText('cafe-bd-vat-label', vatIncluded ? '부가세 (판매가에 포함)' : '부가세 (별도 10%)');
+    setText('cafe-bd-vat', vatIncluded ? ('−' + fmtKRW(r.vat)) : ('+' + fmtKRW(r.vat) + ' 별도'));
+    setText('cafe-bd-supply', fmtKRW(r.supplyPrice));
+    setText('cafe-bd-direct', '−' + fmtKRW(r.directCost));
+    setText('cafe-bd-fees', '−' + fmtKRW(r.fees) + ' (' + fmtPct(r.feeRate) + ')');
+    setText('cafe-bd-total', '−' + fmtKRW(r.totalCost));
+    setText('cafe-bd-profit', fmtKRW(r.profit));
+    setNeg('cafe-bd-profit', r.profit < 0);
+  }
+
+  /* ------------------------------ KR TAX: render ------------------------------ */
+  function renderTax() {
+    var rateEl = $('#tax-income-rate');
+    paintRange(rateEl);
+    var sales = val('tax-sales');
+    var purchases = val('tax-purchases');
+    var vatIncluded = $('input[name="tax-vat"]:checked').value === 'included';
+    var bizType = $('input[name="tax-biz"]:checked').value;
+    var simpleRate = parseFloat($('#tax-simple-rate').value) || 3;
+    var incomeTaxRate = rateEl ? parseFloat(rateEl.value) || 0 : 15;
+
+    $('#tax-simple-wrap').hidden = (bizType !== 'simple');
+    setText('tax-income-out', incomeTaxRate + '%');
+
+    var r = C.calcKrTax({ sales: sales, purchases: purchases, vatIncluded: vatIncluded, bizType: bizType, simpleRate: simpleRate, incomeTaxRate: incomeTaxRate });
+
+    // hero
+    setText('tax-usable', fmtKRWNum(r.usableCash));
+    setNeg('tax-usable', r.usableCash < 0);
+    if (r.cashMargin <= 0) {
+      setText('tax-usable-note', '매입이 매출보다 커 현금 흐름이 적자입니다');
+    } else {
+      setText('tax-usable-note', '월 순수익 ' + fmtKRW(r.netIncome) + ' · 매출 대비 세금 ' + fmtPct(r.totalTaxRate));
+    }
+    setText('tax-type-pill', bizType === 'general' ? '일반과세 · 부가세 10%' : ('간이과세 · ' + simpleRate + '%'));
+
+    // stats
+    setText('tax-vat', fmtKRWNum(r.vat));
+    if (bizType === 'general') {
+      setText('tax-vat-note', '일반과세 (매출−매입)×10%' + (r.vatRefundPossible ? ' · 매입>매출로 환급 가능성' : ''));
+    } else {
+      setText('tax-vat-note', '간이과세 공급가×' + simpleRate + '% (단순식)');
+    }
+    setText('tax-income', fmtKRWNum(r.incomeTax));
+    setText('tax-income-note', '순수익의 ' + incomeTaxRate + '% 적립');
+    setText('tax-annual', fmtKRWNum(r.annualTaxReserve));
+    setText('tax-net-income', fmtKRWNum(r.netIncome));
+    setNeg('tax-net-income', r.netIncome < 0);
+
+    // bar
+    var barBase = Math.max(r.cashMargin, r.totalTax + Math.max(0, r.usableCash)) || 1;
+    var showBar = r.cashMargin > 0;
+    $('#tax-bar-block').hidden = !showBar;
+    $('#tax-bar-empty').hidden = showBar;
+    if (showBar) {
+      var wVat = (r.vat / barBase) * 100;
+      var wIncome = (r.incomeTax / barBase) * 100;
+      var wUsable = (Math.max(0, r.usableCash) / barBase) * 100;
+      pctWidth($('#tax-bar-vat'), wVat);
+      pctWidth($('#tax-bar-income'), wIncome);
+      pctWidth($('#tax-bar-usable'), wUsable);
+      setText('tax-legend-vat', fmtPct(wVat));
+      setText('tax-legend-income', fmtPct(wIncome));
+      setText('tax-legend-usable', fmtPct(wUsable));
+    }
+
+    // breakdown
+    setText('tax-bd-sales', fmtKRW(r.supplySales));
+    setText('tax-bd-purchases', '−' + fmtKRW(r.supplyPurchases));
+    setText('tax-bd-net', fmtKRW(r.netIncome));
+    setNeg('tax-bd-net', r.netIncome < 0);
+    setText('tax-bd-vat', '−' + fmtKRW(r.vat));
+    setText('tax-bd-income', '−' + fmtKRW(r.incomeTax));
+    setText('tax-bd-usable', fmtKRW(r.usableCash));
+    setNeg('tax-bd-usable', r.usableCash < 0);
+  }
+
+  /* ------------------------------ US 1099: render ------------------------------ */
+  function renderUs() {
+    var gross = val('us-gross');
+    var expenses = val('us-expenses');
+    var filingStatus = $('input[name="us-status"]:checked').value === 'married' ? 'married' : 'single';
+    var stateRate = val('us-state');
+    var r = C.calcUs1099({ grossIncome: gross, expenses: expenses, filingStatus: filingStatus, stateRate: stateRate });
+    var statusLabel = filingStatus === 'married' ? 'Married Filing Jointly' : 'Single';
+
+    // hero
+    setText('us-takehome', fmtUSNum(r.netTakeHome));
+    setNeg('us-takehome', r.netTakeHome < 0);
+    setText('us-takehome-sub', '≈ ' + fmtUSD(r.monthlyTakeHome) + ' / month · effective tax rate ' + fmtPct(r.effectiveTaxRate));
+    setText('us-effective-pill', fmtPct(r.effectiveTaxRate) + ' effective tax rate');
+    setText('us-bracket-pill', Math.round(r.marginalFederalRate) + '% marginal federal bracket');
+
+    // main stats
+    setText('us-se', fmtUSNum(r.seTax));
+    if (r.seTax <= 0) {
+      setText('us-se-note', 'Net earnings under $400 — no SE tax due');
+    } else {
+      var seNote = '12.4% Social Security (capped at $192,300) + 2.9% Medicare';
+      if (r.addlMedicareTax > 0) seNote += ' + 0.9% additional Medicare';
+      setText('us-se-note', seNote);
+    }
+    setText('us-federal', fmtUSNum(r.federalTax));
+    setText('us-federal-note', '2027 brackets · ' + statusLabel + ' · standard deduction ' + fmtUSD(r.standardDeduction));
+    setText('us-state-tax', fmtUSNum(r.stateTax));
+    setText('us-state-tax-note', fmtPct(r.stateRate) + ' of net profit');
+    setText('us-total-tax', fmtUSNum(r.totalTax));
+    setText('us-total-tax-note', 'SE + federal + state · ' + fmtPct(r.effectiveTaxRate) + ' of net profit');
+
+    // compact stats
+    setText('us-quarterly', fmtUSNum(r.quarterlyPayment));
+    setText('us-monthly-reserve', fmtUSNum(r.monthlyReserve));
+    setText('us-net-profit', fmtUSNum(r.netProfit));
+    setText('us-monthly-takehome', fmtUSNum(r.monthlyTakeHome));
+    setNeg('us-monthly-takehome', r.monthlyTakeHome < 0);
+
+    // bar (share of net profit)
+    var barBase = Math.max(r.netProfit, r.totalTax) || 1;
+    var wTake = (Math.max(0, r.netTakeHome) / barBase) * 100;
+    var wSe = (r.seTax / barBase) * 100;
+    var wFed = (r.federalTax / barBase) * 100;
+    var wState = (r.stateTax / barBase) * 100;
+    pctWidth($('#us-bar-takehome'), wTake);
+    pctWidth($('#us-bar-se'), wSe);
+    pctWidth($('#us-bar-federal'), wFed);
+    pctWidth($('#us-bar-state'), wState);
+    setText('us-legend-takehome', fmtPct(wTake));
+    setText('us-legend-se', fmtPct(wSe));
+    setText('us-legend-federal', fmtPct(wFed));
+    setText('us-legend-state', fmtPct(wState));
+
+    // breakdown
+    setText('us-bd-profit', fmtUSD(r.netProfit));
+    setText('us-bd-ss', negUSD(r.ssTax));
+    setText('us-bd-medicare', negUSD(r.medicareTax));
+    $('#us-bd-addl-row').hidden = !(r.addlMedicareTax > 0);
+    setText('us-bd-addl', negUSD(r.addlMedicareTax));
+    setText('us-bd-se', negUSD(r.seTax));
+    setText('us-bd-seduction', posUSD(r.seDeduction));
+    setText('us-bd-agi', fmtUSD(r.agi));
+    setText('us-bd-std', negUSD(r.standardDeduction));
+    setText('us-bd-taxable', fmtUSD(r.taxableIncome));
+    setText('us-bd-federal', negUSD(r.federalTax));
+    setText('us-bd-state', negUSD(r.stateTax));
+    setText('us-bd-total', negUSD(r.totalTax));
+    setText('us-bd-takehome', fmtUSD(r.netTakeHome));
+    setNeg('us-bd-takehome', r.netTakeHome < 0);
+  }
+
+  function renderAll() { renderCafe(); renderTax(); renderUs(); }
+
+  /* ------------------------------ i18n ------------------------------ */
+  var I18N = {
+    ko: {
+      'meta.title': '무료 계산기 3종 — 카페 메뉴 원가·마진 · 1인 사업자 세금 적립 · US 1099 Tax | NINE COMPANY',
+      'meta.description': '가입 없이 무료로 쓰는 계산기 3종: 카페 메뉴 원가·마진율 계산, 1인 사업자 부가세·종합소득세 적립 계산, 미국 1099 프리랜서 세금·실수령 계산. 모든 계산은 브라우저에서만 실행됩니다.',
+      'skip.label': '본문으로 건너뛰기',
+      'brand.sub': 'FREE CALCULATORS',
+      'hero.eyebrow': 'FREE TOOLS · 가입 없음 · 0원',
+      'hero.titleHtml': '사장님·프리랜서를 위한 <em>무료 계산기 3종</em>',
+      'hero.lead': '카페 메뉴 원가와 마진, 1인 사업자의 부가세·종합소득세 적립, 미국 1099 프리랜서 세금까지 — 가입 없이 브라우저에서 바로 계산합니다. 입력한 값은 어디에도 전송되지 않습니다.',
+      'hero.chip1': '가입·이메일 입력 없음',
+      'hero.chip2': '계산은 브라우저에서만',
+      'hero.chip3': '참고용 추정 · 세무 자문 아님',
+      'tabs.label': '계산기 선택',
+      'tab.cafe.label': '카페 메뉴 원가·마진',
+      'tab.cafe.sub': 'KR · 사장님',
+      'tab.taxkr.label': '1인 사업자 세금 적립',
+      'tab.taxkr.sub': 'KR · 프리랜서',
+      'tab.us.label': 'US 1099 Tax & Take-Home',
+      'tab.us.sub': 'EN · 2027 IRS',
+      'cta.cafe.kicker': 'NINE COMPANY · 1인 사장님 도구함',
+      'cta.cafe.title': '메뉴 원가·마진을 매달 엑셀로 자동 관리하고 싶다면',
+      'cta.cafe.desc': '크몽 판매중 · 1인 사장님 엑셀 자동계산 4종 + AI 홍보문구 세팅 — 9,000원',
+      'cta.cafe.btn': '크몽에서 구매 · 9,000원',
+      'cta.cafe.btn2': 'NINE COMPANY 링크허브',
+      'cta.cafe.note': '가격·구성은 크몽 페이지에서 확인하세요.',
+      'cta.taxkr.kicker': 'NINE COMPANY · 1인 사장님 도구함',
+      'cta.taxkr.title': '부가세·종소세, 매달 엑셀로 자동 적립해 두고 싶다면',
+      'cta.taxkr.desc': '1인 사장님 도구함 — 엑셀 자동계산·가계부·플래너 등 NINE COMPANY 디지털 상품 전체 보기',
+      'cta.taxkr.btn': '링크허브에서 전체 상품 보기',
+      'cta.us.kicker': 'NINE COMPANY · GUMROAD',
+      'cta.us.title': 'Turn these estimates into a real monthly system',
+      'cta.us.desc': 'Full Excel trackers built for 1099 freelancers — 2027 IRS brackets, Schedule C expense categories, and quarterly payment trackers.',
+      'cta.us.btn1': 'Get the Excel Tracker',
+      'cta.us.btn2': 'Get the Budget Tracker',
+      'footer.disclaimer': '무료 계산기 허브 — 모든 계산은 방문자의 브라우저에서만 실행되며 어떤 개인정보도 수집·전송하지 않습니다. 결과는 참고용 추정치이며 세무·법률·투자 자문이 아닙니다.',
+      'footer.ai': '본 페이지는 AI의 도움을 받아 제작하고 사람이 검수했습니다 · © 2026 NINE COMPANY'
+    },
+    en: {
+      'meta.title': 'Free Calculators — Café Margin, KR Tax Reserve & US 1099 Tax | NINE COMPANY',
+      'meta.description': 'Three free calculators with no sign-up: café menu cost & margin, Korean solo-business VAT & income tax reserve, and US 1099 freelancer tax & take-home pay. Everything runs in your browser.',
+      'skip.label': 'Skip to content',
+      'brand.sub': 'FREE CALCULATORS',
+      'hero.eyebrow': 'FREE TOOLS · NO SIGN-UP · $0',
+      'hero.titleHtml': 'Free calculators for <em>shop owners &amp; freelancers</em>',
+      'hero.lead': 'Café menu margins, Korean solo-business tax reserves, and US 1099 freelancer taxes — three free calculators that run entirely in your browser. No sign-up, and nothing you type is sent anywhere.',
+      'hero.chip1': 'No sign-up or email',
+      'hero.chip2': 'Runs 100% in your browser',
+      'hero.chip3': 'Estimates only · not tax advice',
+      'tabs.label': 'Choose a calculator',
+      'tab.cafe.label': 'Café Menu Margin',
+      'tab.cafe.sub': 'KR · Korean tool',
+      'tab.taxkr.label': 'Solo-Biz Tax Reserve',
+      'tab.taxkr.sub': 'KR · Korean tool',
+      'tab.us.label': 'US 1099 Tax & Take-Home',
+      'tab.us.sub': 'EN · 2027 IRS',
+      'cta.cafe.kicker': 'NINE COMPANY · SOLO OWNER TOOLS',
+      'cta.cafe.title': 'Want every menu’s margin tracked automatically in Excel?',
+      'cta.cafe.desc': 'Live on Kmong · 4 auto-calculating Excel templates + AI promo copy setup — ₩9,000',
+      'cta.cafe.btn': 'View on Kmong · ₩9,000',
+      'cta.cafe.btn2': 'NINE COMPANY Link Hub',
+      'cta.cafe.note': 'See the Kmong page for the current price and details.',
+      'cta.taxkr.kicker': 'NINE COMPANY · SOLO OWNER TOOLS',
+      'cta.taxkr.title': 'Want to auto-reserve VAT & income tax in Excel every month?',
+      'cta.taxkr.desc': 'Browse the full NINE COMPANY catalog — Excel calculators, budget trackers, planners and more.',
+      'cta.taxkr.btn': 'Browse all products on the Link Hub',
+      'cta.us.kicker': 'NINE COMPANY · GUMROAD',
+      'cta.us.title': 'Turn these estimates into a real monthly system',
+      'cta.us.desc': 'Full Excel trackers built for 1099 freelancers — 2027 IRS brackets, Schedule C expense categories, and quarterly payment trackers.',
+      'cta.us.btn1': 'Get the Excel Tracker',
+      'cta.us.btn2': 'Get the Budget Tracker',
+      'footer.disclaimer': 'Free calculator hub — every calculation runs in your browser only; no personal data is collected or sent. Results are estimates for reference and not tax, legal, or investment advice.',
+      'footer.ai': 'Built with AI assistance and reviewed by a human · © 2026 NINE COMPANY'
+    }
+  };
+
+  var currentLang = 'ko';
+  function setLang(lang) {
+    if (lang !== 'en') lang = 'ko';
+    currentLang = lang;
+    var d = I18N[lang];
+    var root = document.documentElement;
+    root.setAttribute('lang', lang);
+    root.setAttribute('data-lang', lang);
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (d[k] != null) el.textContent = d[k];
+    });
+    $$('[data-i18n-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-html');
+      if (d[k] != null) el.innerHTML = d[k];
+    });
+    $$('[data-i18n-aria]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-aria');
+      if (d[k] != null) el.setAttribute('aria-label', d[k]);
+    });
+    document.title = d['meta.title'];
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', d['meta.description']);
+    $$('.lang-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === lang ? 'true' : 'false');
+    });
+  }
+
+  /* ------------------------------ tabs ------------------------------ */
+  var TABS = ['cafe', 'tax-kr', 'tax-us'];
+  function activateTab(name, opts) {
+    if (TABS.indexOf(name) === -1) name = 'cafe';
+    $$('.tab-btn').forEach(function (btn) {
+      var active = btn.getAttribute('data-tab') === name;
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      btn.tabIndex = active ? 0 : -1;
+      btn.classList.toggle('is-active', active);
+    });
+    $$('.panel').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-panel') !== name;
+    });
+    if (!opts || opts.updateHash !== false) {
+      try { history.replaceState(null, '', '#' + name); } catch (e) { /* file:// 등에서 무시 */ }
+    }
+    if (name === 'cafe') renderCafe();
+    else if (name === 'tax-kr') renderTax();
+    else renderUs();
+  }
+  function tabFromHash() {
+    var h = (location.hash || '').replace('#', '').toLowerCase();
+    if (h === 'cafe') return 'cafe';
+    if (h === 'tax-kr' || h === 'tax') return 'tax-kr';
+    if (h === 'tax-us' || h === '1099') return 'tax-us';
+    return null;
+  }
+
+  /* ------------------------------ events ------------------------------ */
+  ['cafe', 'tax-kr', 'tax-us'].forEach(function (name) {
+    var panel = document.getElementById('panel-' + name);
+    if (!panel) return;
+    panel.addEventListener('input', function () {
+      if (name === 'cafe') renderCafe(); else if (name === 'tax-kr') renderTax(); else renderUs();
+    });
+    panel.addEventListener('change', function () {
+      if (name === 'cafe') renderCafe(); else if (name === 'tax-kr') renderTax(); else renderUs();
+    });
+  });
+
+  $('#cafe-items').addEventListener('click', function (e) {
+    var del = e.target.closest('.row-del');
+    if (!del) return;
+    var rows = $$('#cafe-items .cost-row');
+    if (rows.length <= 1) {
+      rows[0].querySelector('.cost-name').value = '';
+      rows[0].querySelector('.cost-amount').value = '';
+    } else {
+      var row = del.closest('.cost-row');
+      if (row) row.remove();
+    }
+    updateRowButtons();
+    renderCafe();
+  });
+  $('#cafe-add-row').addEventListener('click', function () {
+    if ($$('#cafe-items .cost-row').length >= 20) return;
+    addCostRow('', '', true);
+    updateRowButtons();
+    renderCafe();
+  });
+
+  $('#cafe-reset').addEventListener('click', function () {
+    $('#cafe-price').value = 4500;
+    document.querySelector('input[name="cafe-vat"][value="included"]').checked = true;
+    buildDefaultRows();
+    $('#cafe-card').value = 1.5;
+    $('#cafe-delivery').value = 0;
+    $('#cafe-target').value = 60;
+    renderCafe();
+  });
+  $('#tax-reset').addEventListener('click', function () {
+    $('#tax-sales').value = 5000000;
+    $('#tax-purchases').value = 1500000;
+    document.querySelector('input[name="tax-vat"][value="included"]').checked = true;
+    document.querySelector('input[name="tax-biz"][value="general"]').checked = true;
+    $('#tax-simple-rate').value = '3';
+    $('#tax-income-rate').value = 15;
+    renderTax();
+  });
+  $('#us-reset').addEventListener('click', function () {
+    $('#us-gross').value = 85000;
+    $('#us-expenses').value = 12000;
+    document.querySelector('input[name="us-status"][value="single"]').checked = true;
+    $('#us-state').value = 5;
+    renderUs();
+  });
+
+  $$('.tab-btn').forEach(function (btn, i) {
+    btn.addEventListener('click', function () { activateTab(btn.getAttribute('data-tab')); });
+    btn.addEventListener('keydown', function (e) {
+      if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].indexOf(e.key) === -1) return;
+      e.preventDefault();
+      var idx = i;
+      if (e.key === 'ArrowRight') idx = (i + 1) % TABS.length;
+      if (e.key === 'ArrowLeft') idx = (i - 1 + TABS.length) % TABS.length;
+      if (e.key === 'Home') idx = 0;
+      if (e.key === 'End') idx = TABS.length - 1;
+      var next = $$('.tab-btn')[idx];
+      activateTab(next.getAttribute('data-tab'));
+      next.focus();
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    var goto = e.target.closest('[data-goto-tab]');
+    if (!goto) return;
+    e.preventDefault();
+    activateTab(goto.getAttribute('data-goto-tab'));
+    var tabs = document.querySelector('.tabs');
+    if (tabs && tabs.scrollIntoView) tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $$('.lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang-btn')); });
+  });
+
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '').toLowerCase();
+    if (h === 'en') { setLang('en'); activateTab('tax-us', { updateHash: false }); return; }
+    var t = tabFromHash();
+    if (t) activateTab(t, { updateHash: false });
+  });
+
+  // 마우스 휠로 숫자 입력값이 바뀌지 않게 포커스 해제
+  document.addEventListener('wheel', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'INPUT' && t.type === 'number' && document.activeElement === t) t.blur();
+  }, { passive: true });
+
+  /* ------------------------------ init ------------------------------ */
+  buildDefaultRows();
+
+  var params = new URLSearchParams(location.search);
+  var hashLower = (location.hash || '').toLowerCase();
+  var initialLang = params.get('lang') === 'en' ? 'en' : 'ko';
+  var initialTab = tabFromHash();
+  if (hashLower === '#en') {
+    initialLang = 'en';
+    if (!initialTab) initialTab = 'tax-us';
+  } else if (initialLang === 'en' && params.get('lang') === 'en' && !initialTab) {
+    initialTab = 'tax-us';
+  }
+  if (!initialTab) initialTab = 'cafe';
+
+  setLang(initialLang);
+  renderAll();
+  activateTab(initialTab, { updateHash: false });
+})();
+</script>
+</body>
+</html>

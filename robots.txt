@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koodonggeol98.github.io/nine-company-calculators/sitemap.xml
